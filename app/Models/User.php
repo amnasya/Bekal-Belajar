@@ -30,6 +30,9 @@ class User extends Authenticatable
         self::ROLE_ADMIN => 'Admin',
     ];
 
+    /** Mirrors the column default so a freshly created model knows its role before it is reloaded. */
+    protected $attributes = ['role' => self::ROLE_PARENT];
+
     /**
      * The attributes that are mass assignable.
      *

@@ -1,66 +1,51 @@
-<x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+<x-guest-layout title="Daftar">
+    <div class="auth-head">
+        <h1>Daftar gratis</h1>
+        <p class="t-small muted">Sudah punya akun? <a class="link" href="{{ route('login') }}">Masuk</a></p>
+    </div>
+
+    <form method="POST" action="{{ route('register') }}" class="auth-form">
         @csrf
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
-
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
-
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-        <!-- Role -->
-        <fieldset class="mt-4">
-            <legend class="block font-medium text-sm text-gray-700">Saya mendaftar sebagai</legend>
-            <div class="mt-2 grid grid-cols-2 gap-3">
-                @foreach (['parent' => 'Orang tua', 'teacher' => 'Guru'] as $value => $label)
-                    <label class="flex items-center gap-2 rounded-md border border-gray-300 px-3 py-2 text-sm">
+        <fieldset class="field role-pick">
+            <legend class="auth-label">Saya mendaftar sebagai</legend>
+            <div class="role-pick__grid">
+                @foreach (['parent' => ['Orang tua', 'Catat progres dan hasil kuis anak'], 'teacher' => ['Guru', 'Susun dan cetak lembar kerja']] as $value => [$label, $hint])
+                    <label class="role-pick__option">
                         <input type="radio" name="role" value="{{ $value }}" @checked(old('role', 'parent') === $value) required>
-                        {{ $label }}
+                        <span><strong>{{ $label }}</strong><span class="t-small muted">{{ $hint }}</span></span>
                     </label>
                 @endforeach
             </div>
-            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+            <x-input-error :messages="$errors->get('role')" />
         </fieldset>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
+        <div class="field">
+            <x-input-label for="name" :value="__('Name')" />
+            <x-text-input id="name" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+            <x-input-error :messages="$errors->get('name')" />
+        </div>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
+        <div class="field">
+            <x-input-label for="email" :value="__('Email')" />
+            <x-text-input id="email" type="email" name="email" :value="old('email')" required autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" />
+        </div>
+
+        <div class="field">
+            <x-input-label for="password" :value="__('Password')" />
+            <x-text-input id="password" type="password" name="password" required autocomplete="new-password" />
+            <x-input-error :messages="$errors->get('password')" />
+        </div>
+
+        <div class="field">
+            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
+            <x-text-input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" />
+            <x-input-error :messages="$errors->get('password_confirmation')" />
+        </div>
+
+        <div class="btn-row">
+            <x-primary-button>Buat akun</x-primary-button>
         </div>
     </form>
 </x-guest-layout>

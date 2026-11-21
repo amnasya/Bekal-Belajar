@@ -2,6 +2,20 @@
 
 Entri terbaru di atas. Cari dengan `grep -n -i "<gejala>" CHANGELOG_FIXES.md`.
 
+### Fix #2 — Halaman Akun error 500 untuk user baru: `role` bernilai null di objek User
+
+| | |
+|---|---|
+| Tanggal | 2026-11-21 |
+| File | `app/Models/User.php` |
+| Masalah | `/profile` mengembalikan 500 (`roleLabel(): Return value must be of type string, null returned`) untuk user yang dibuat tanpa peran eksplisit. |
+| Akar | Kolom `users.role` punya default `parent` di database, tetapi objek Eloquent yang baru di-`create()` tidak membaca ulang default itu, sehingga `$user->role` tetap null sampai dimuat ulang. |
+| Fix | `protected $attributes = ['role' => 'parent']` di model User, menyamakan default kolom. |
+| Verifikasi | Tes bawaan Breeze `profile page is displayed` gagal (1 failed, 133 passed) lalu lulus. Suite 134/134. |
+| Pelajaran | Default kolom database tidak otomatis muncul di model yang baru dibuat. Kalau kode membaca kolom itu sebelum model dimuat ulang, samakan default-nya di `$attributes`. |
+| Log Keyword | roleLabel, role null, $attributes, default kolom |
+| Deploy | Lokal |
+
 ### Fix #1 — Dasbor menampilkan anak A, halaman modul tidak bisa mencatat progres: anak aktif tidak disimpan
 
 | | |
