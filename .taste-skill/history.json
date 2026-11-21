@@ -1,13 +1,20 @@
 {
-  "palettes": [
-    "teal-on-paper"
-  ],
-  "types": [
-    "gabarito"
-  ],
-  "dealt": [
-    "gabarito",
-    "instrument",
-    "funnel"
-  ]
+ "palettes": [
+  "teal-on-paper"
+ ],
+ "types": [
+  "gabarito"
+ ],
+ "dealt": [
+  "gabarito",
+  "instrument",
+  "funnel"
+ ],
+ "moments": [
+  {
+   "id": "letters-assemble",
+   "at": "2026-11-21T07:04:15.102Z",
+   "seed": "c22e9917"
+  }
+ ]
 }

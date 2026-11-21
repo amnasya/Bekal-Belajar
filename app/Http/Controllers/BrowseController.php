@@ -13,9 +13,13 @@ class BrowseController extends Controller
 {
     public function grades(): View
     {
-        return view('browse.grades', [
+        $subjects = Subject::orderBy('position')->get();
+
+        return view('home', [
             'grades' => Subject::GRADES,
-            'subjects' => Subject::orderBy('position')->get(),
+            'subjects' => $subjects,
+            'covers' => $subjects->keyBy('slug'),
+            'moduleCounts' => Module::selectRaw('grade, COUNT(*) as n')->groupBy('grade')->pluck('n', 'grade'),
         ]);
     }
 

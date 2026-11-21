@@ -1,0 +1,252 @@
+{
+ "start": "2026-11-21T06:33:16.628Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-21T07:08:59.214Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 9,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-21T07:10:58.578Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 10,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-21T07:12:49.637Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "C:\\ALL ABOUT KULIAH\\final project\\web programming",
+  "kind": "software",
+  "start": "2026-11-21T06:33:16.628Z",
+  "by": "start.mjs",
+  "url": "http://127.0.0.1:8123/",
+  "category": "modul belajar SD kelas 1-4",
+  "primary": "Daftar gratis"
+ },
+ "manual": true,
+ "roundKey": "0eb764212a2a00b2:08880ad1",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "0eb764212a2a00b2",
+ "page": "http://127.0.0.1:8123/",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#kelas \"Modul kelas 1 sampai 4. Pilih kelas, lal\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#kelas \"Modul kelas 1 sampai 4. Pilih kelas, lal\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#cara-h \"Baca, kuis, ulangi\"",
+    "msg": "\"Baca, kuis, ulangi\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Dasbor progres untuk ora\", \"Lembar kerja untuk guru.\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#cara-h \"Baca, kuis, ulangi\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-buttons",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Daftar gratis\"",
+    "msg": "\"Daftar gratis\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.span-6.start-7 > div.home-shot__body > div.home-shot__row:nth-of-type(1) > span.st \"★★☆\"",
+    "msg": "5 lines of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"★★☆\" in #e0a100 on #ffffff at 2.27:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--triptych / section#kelas",
+    "msg": "222px between these sections, -43% against the median 390px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#orang-tua / section#guru",
+    "msg": "uneven space at the edge of a band: 273px outside its edge, 117px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Daftar gratis\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 2 more like it: \"Daftar gratis\", \"Daftar gratis\")",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "div.wrap > div.hero-text.grid > div.span-3.start-10 > a.btn.btn--primary \"Daftar gratis\"",
+    "msg": "stands 820px across from the nearest text of its block (\"Modul belajar SD kelas 1–4\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.closing__links > div.grid > div.span-6.stack-5 > p.footer__lede \"Modul, kuis, dan lembar kerja SD kelas 1\"",
+    "msg": "its last line holds only \"1–4.\"",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"Langsung ke isi\"",
+    "msg": "the first Tab stop is \"Langsung ke isi\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"daftar gratis\"",
+    "msg": "\"daftar gratis\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#guru \"Lembar kerja untuk guru. Cetak atau undu\"",
+    "msg": "the content fills 53.1% of the section's height (478 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x2",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"1 / 2 / 3 / 4\", \"1 / 2 / 3\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 87,
+   "layout": 5
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#kelas \"Modul kelas 1 sampai 4. Pilih kelas, lal\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#kelas \"Modul kelas 1 sampai 4. Pilih kelas, lal\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "copy-headings",
+   "where": "h2#cara-h \"Baca, kuis, ulangi\"",
+   "msg": "\"Baca, kuis, ulangi\" names no product, part, place or section (3 headings like it; at most one brand line per page) (and 2 more like it: \"Dasbor progres untuk ora\", \"Lembar kerja untuk guru.\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "h2#cara-h \"Baca, kuis, ulangi\""
+   ],
+   "reason": "This is the page's one brand line (the letters-assemble statement). The other two headings it counts, 'Dasbor progres untuk orang tua' and 'Lembar kerja untuk guru', name product parts in Indonesian (dashboard, worksheet); the checker reads English nouns only"
+  }
+ ],
+ "warnCount": 11,
+ "at": "2026-11-21T07:12:49.637Z",
+ "openTold": true
+}

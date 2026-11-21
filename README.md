@@ -1,59 +1,63 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bekal Belajar
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website belajar SD kelas 1–4 (proyek akhir Pemrograman Web). Modul berupa PDF untuk 5 mata pelajaran, kuis interaktif dengan nilai otomatis, dasbor progres untuk orang tua, dan lembar kerja siap cetak untuk guru.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Pengunjung:** pilih kelas → mata pelajaran → modul, baca/unduh PDF, kerjakan kuis (hasil tidak disimpan).
+- **Orang tua:** kelola profil anak, tandai modul "sudah dipelajari", hasil kuis tersimpan, dasbor progres, latih ulang soal yang salah, simpan modul.
+- **Guru:** susun lembar kerja dari bank soal (saring per kelas, mapel, modul, kesulitan), atur urutan, cetak atau unduh PDF dengan kunci jawaban.
+- **Admin** (`/admin`): CRUD mata pelajaran, modul (unggah PDF), bank soal (4 tipe), dan pengguna.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Tipe soal: pilihan ganda, benar/salah, isian singkat, mencocokkan.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+Laravel 12 (PHP 8.2+), MySQL atau SQLite, Blade + Tailwind CSS + Alpine.js, Laravel Breeze (login), barryvdh/laravel-dompdf (PDF lembar kerja), SortableJS (seret urutan), Pest (tes).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Menjalankan
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+composer install
+npm install
+cp .env.example .env        # sesuaikan DB_* bila memakai MySQL XAMPP
+php artisan key:generate
+php artisan migrate --seed  # tabel + data demo
+npm run build
+php artisan serve
+```
 
-## Laravel Sponsors
+Buka http://127.0.0.1:8000.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Untuk MySQL (XAMPP): buat database `bekal_belajar`, lalu di `.env` isi `DB_CONNECTION=mysql`, `DB_DATABASE=bekal_belajar`, `DB_USERNAME=root`, `DB_PASSWORD=`.
 
-### Premium Partners
+## Akun demo
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Semua kata sandi: `password`
 
-## Contributing
+| Peran | Email |
+|---|---|
+| Admin | admin@belajar.test |
+| Orang tua (anak: Budi kelas 3, Ani kelas 1) | ortu@belajar.test |
+| Guru | guru@belajar.test |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Memasukkan modul PDF asli
 
-## Code of Conduct
+- **Lewat panel admin:** Admin → Modul → Tambah modul (maksimal 50 MB, bisa diubah dengan `MAX_PDF_KB` di `.env`).
+- **Lewat seeder:** taruh file di `storage/app/seed-pdfs/<kelas>/<slug-mapel>/`, misalnya `storage/app/seed-pdfs/3/matematika/01 Bilangan sampai 1.000.pdf`, lalu jalankan `php artisan migrate:fresh --seed`. Nama file menjadi judul modul. Tanpa folder ini, setiap modul memakai PDF contoh.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Slug mapel: `bahasa-indonesia`, `matematika`, `bahasa-inggris`, `ipas` (kelas 3–4), `pendidikan-pancasila`.
 
-## Security Vulnerabilities
+Soal contoh ada di `database/seeders/data/demo-content.php` dan sebaiknya dicocokkan dengan isi PDF asli.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Tes
 
-## License
+```bash
+./vendor/bin/pest
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Dokumen
+
+- Rancangan: `docs/superpowers/specs/2026-11-21-edu-platform-design.md`
+- Rencana pembangunan: `docs/superpowers/plans/2026-11-21-edu-platform.md`
+- Catatan perbaikan bug: `CHANGELOG_FIXES.md`

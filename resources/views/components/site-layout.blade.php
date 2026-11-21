@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null])
+@props(['title' => null, 'description' => null, 'ground' => null])
 @php
     $appName = config('app.name');
     $pageTitle = $title ? "{$title} · {$appName}" : "{$appName}: modul belajar SD kelas 1-4 untuk orang tua dan guru";
@@ -6,7 +6,7 @@
     $user = auth()->user();
 @endphp
 <!DOCTYPE html>
-<html lang="id" data-type="software" data-radius="round" data-buttons="pill" data-motion="on">
+<html lang="id" data-type="software" data-radius="round" data-buttons="pill" data-motion="on" @if($ground) data-ground="{{ $ground }}" @endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -89,12 +89,16 @@
     {{ $slot }}
 </main>
 
+@isset($closing)
+    {{ $closing }}
+@else
 <footer class="app-footer">
     <div class="wrap app-footer__row">
         <a class="nav__logo" href="{{ route('grades') }}"><span class="mark" data-mark="ring" aria-hidden="true"></span>{{ $appName }}</a>
         <p class="t-small muted">© {{ now()->year }} {{ $appName }} · Proyek akhir Pemrograman Web</p>
     </div>
 </footer>
+@endisset
 
 <script type="module" src="{{ asset('assets/system.js') }}"></script>
 <script type="module" src="{{ asset('assets/motion/motion.js') }}"></script>
