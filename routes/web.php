@@ -12,6 +12,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\StudyController;
+use App\Http\Controllers\WorksheetController;
 use Illuminate\Support\Facades\Route;
 
 // Public browsing: kelas -> mata pelajaran -> daftar modul -> modul
@@ -36,6 +37,14 @@ Route::middleware('role:parent')->group(function () {
         ->names('children');
     Route::post('/anak/{child}/aktif', [ChildController::class, 'activate'])->name('children.activate');
     Route::post('/modul/{module}/dipelajari', [StudyController::class, 'toggle'])->name('study.toggle');
+});
+
+Route::middleware('role:teacher')->group(function () {
+    Route::resource('lembar-kerja', WorksheetController::class)->except('show')
+        ->parameters(['lembar-kerja' => 'worksheet'])
+        ->names('worksheets');
+    Route::get('/lembar-kerja/{worksheet}/cetak', [WorksheetController::class, 'print'])->name('worksheets.print');
+    Route::get('/lembar-kerja/{worksheet}/pdf', [WorksheetController::class, 'pdf'])->name('worksheets.pdf');
 });
 
 Route::middleware('role:parent,teacher')->group(function () {
