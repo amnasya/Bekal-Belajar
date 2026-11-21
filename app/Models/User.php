@@ -47,6 +47,16 @@ class User extends Authenticatable
         return $this->hasMany(Child::class)->orderBy('name');
     }
 
+    public function bookmarks(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Bookmark::class);
+    }
+
+    public function hasBookmarked(Module $module): bool
+    {
+        return $this->bookmarks()->where('module_id', $module->id)->exists();
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;

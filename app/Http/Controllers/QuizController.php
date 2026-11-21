@@ -86,9 +86,17 @@ class QuizController extends Controller
         ]);
     }
 
-    /** Overridden in retry mode (Task 5) to pick only the wrong questions. */
+    /** Normal mode: random questions of the module. Retry (?ulang=1): the active child's wrong ones. */
     protected function pickQuestions(Request $request, Module $module): Collection
     {
+        if ($request->boolean('ulang')) {
+            $child = ActiveChild::from($request);
+
+            return $child
+                ? $child->wrongQuestions($module->id)->limit(self::MAX_QUESTIONS)->get()
+                : collect();
+        }
+
         return $module->questions()->inRandomOrder()->limit(self::MAX_QUESTIONS)->get();
     }
 

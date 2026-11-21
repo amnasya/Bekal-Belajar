@@ -9,6 +9,9 @@
                 </nav>
                 <h1>{{ $subject->name }} kelas {{ $grade }}</h1>
                 <p class="t-lead">{{ $modules->count() }} modul. Buka satu, baca PDF-nya, lalu coba kuisnya.</p>
+                @if ($child)
+                    <p class="t-small muted">Progres yang tampil milik {{ $child->name }}.</p>
+                @endif
             </div>
 
             @if ($modules->isEmpty())
@@ -20,9 +23,10 @@
                             <span class="module-row__num">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <a class="module-row__title" href="{{ route('modules.show', $module) }}">{{ $module->title }}</a>
                             <span class="module-row__state">
-                                @isset($moduleState)
-                                    {{ $moduleState($module) }}
-                                @endisset
+                                @if ($child && isset($progress[$module->id]))
+                                    @if ($progress[$module->id]['studied'])<span class="state-pill">Dipelajari</span>@endif
+                                    @if ($progress[$module->id]['stars'] !== null)<span>{{ $progress[$module->id]['stars'] }} bintang</span>@endif
+                                @endif
                             </span>
                         </li>
                     @endforeach

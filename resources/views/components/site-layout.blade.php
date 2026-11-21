@@ -73,7 +73,7 @@
         <div class="nav__actions">
             @auth
                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="nav__link nav__link--button" type="submit">Keluar</button></form>
-                <a class="btn btn--primary" href="{{ route('profile.edit') }}">Akun {{ str($user->name)->before(' ') }}</a>
+                <a class="btn btn--primary" href="{{ route('profile.edit') }}">Akun saya</a>
             @else
                 <a class="nav__link" href="{{ route('login') }}">Masuk</a>
                 <a class="btn btn--primary" href="{{ route('register') }}">Daftar gratis</a>

@@ -5,9 +5,13 @@ use App\Http\Controllers\Admin\ModuleController as AdminModuleController;
 use App\Http\Controllers\Admin\QuestionController as AdminQuestionController;
 use App\Http\Controllers\Admin\SubjectController as AdminSubjectController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\BookmarkController;
 use App\Http\Controllers\BrowseController;
+use App\Http\Controllers\ChildController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuizController;
+use App\Http\Controllers\StudyController;
 use Illuminate\Support\Facades\Route;
 
 // Public browsing: kelas -> mata pelajaran -> daftar modul -> modul
@@ -23,9 +27,21 @@ Route::get('/modul/{module}/kuis', [QuizController::class, 'show'])->name('quiz.
 Route::post('/modul/{module}/kuis/jawab', [QuizController::class, 'answer'])->middleware('throttle:120,1')->name('quiz.answer');
 Route::post('/modul/{module}/kuis/selesai', [QuizController::class, 'finish'])->middleware('throttle:30,1')->name('quiz.finish');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+// Dashboard: parents see progress, teachers and admins are sent to their own pages
+Route::get('/dasbor', DashboardController::class)->middleware('auth')->name('dashboard');
+
+Route::middleware('role:parent')->group(function () {
+    Route::resource('anak', ChildController::class)->except('show')
+        ->parameters(['anak' => 'child'])
+        ->names('children');
+    Route::post('/anak/{child}/aktif', [ChildController::class, 'activate'])->name('children.activate');
+    Route::post('/modul/{module}/dipelajari', [StudyController::class, 'toggle'])->name('study.toggle');
+});
+
+Route::middleware('role:parent,teacher')->group(function () {
+    Route::get('/simpanan', [BookmarkController::class, 'index'])->name('bookmarks.index');
+    Route::post('/modul/{module}/simpan', [BookmarkController::class, 'toggle'])->name('bookmarks.toggle');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
