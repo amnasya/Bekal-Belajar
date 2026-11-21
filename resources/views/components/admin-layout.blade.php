@@ -2,6 +2,8 @@
 @php
     $links = [
         'admin.dashboard' => 'Ringkasan',
+        'admin.subjects.index' => 'Mata pelajaran',
+        'admin.modules.index' => 'Modul',
         'admin.users.index' => 'Pengguna',
     ];
 @endphp

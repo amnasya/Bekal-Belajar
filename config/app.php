@@ -65,7 +65,10 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Asia/Jakarta',
+
+    // Max size for an uploaded module PDF, in kilobytes.
+    'max_pdf_kb' => (int) env('MAX_PDF_KB', 51200),
 
     /*
     |--------------------------------------------------------------------------

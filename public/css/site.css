@@ -1,0 +1,70 @@
+/* Page CSS for the app pages (not the landing): layout inside the kit's .wrap/.grid, using its tokens only. */
+
+.app-page { padding-top: calc(var(--nav) + var(--s-7)); padding-bottom: var(--s-9); min-height: 70vh; }
+.app-page__head { display: grid; gap: var(--s-3); margin-bottom: var(--s-7); }
+.app-page__head h1 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking);
+  font-size: clamp(32px, 2.4vw + 20px, 52px); line-height: 1.05; margin: 0; }
+.app-page__head .t-lead { max-width: 62ch; margin: 0; }
+.app-page h2 { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking);
+  font-size: clamp(24px, 1vw + 18px, 32px); line-height: 1.15; margin: 0 0 var(--s-5); }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--ink); }
+
+/* grade picker */
+.grade-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--card-gap); }
+.grade-tile { display: grid; gap: var(--s-2); align-content: space-between; min-height: 200px; padding: var(--s-5);
+  border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--p-surface); color: var(--ink); text-decoration: none;
+  transition: transform var(--dur, .2s) var(--ease, ease), border-color .2s; }
+.grade-tile:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--ink) 30%, transparent); }
+.grade-tile__num { font-family: var(--font-display); font-size: 88px; line-height: .9; letter-spacing: var(--display-tracking-xl); }
+.grade-tile__meta { font-size: var(--t-body); }
+
+/* subject covers */
+.cover-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--card-gap); }
+.cover-card { display: grid; gap: var(--s-3); color: var(--ink); text-decoration: none; }
+.cover-card:hover .cover { transform: translateY(-2px); }
+.cover-card__name { font-size: var(--t-card); font-weight: 500; }
+.cover-card__meta { font-size: var(--t-small); color: var(--muted); }
+.cover { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: var(--r-md); overflow: hidden;
+  transition: transform var(--dur, .2s) var(--ease, ease); box-shadow: 0 1px 0 var(--line); }
+.cover svg { display: block; width: 100%; height: 100%; }
+
+/* module list */
+.module-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.module-row { display: grid; grid-template-columns: 48px 1fr auto; gap: var(--s-4); align-items: center; padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--line); }
+.module-row__num { font-family: var(--font-mono); font-size: var(--t-small); color: var(--muted); }
+.module-row__title { font-size: var(--t-card); font-weight: 500; color: var(--ink); text-decoration: none; }
+.module-row__title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.module-row__state { display: flex; gap: var(--s-3); align-items: center; font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
+.empty-note { padding: var(--s-6); border: 1px dashed var(--line); border-radius: var(--r-md); color: var(--muted); font-size: var(--t-body); }
+
+/* module reader */
+.reader { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s-6); align-items: start; }
+.reader__frame { width: 100%; height: min(80vh, 900px); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--p-surface); }
+.reader__side { display: grid; gap: var(--s-4); position: sticky; top: calc(var(--nav) + var(--s-5)); }
+.reader__side .card { gap: var(--s-3); }
+.reader__fallback { font-size: var(--t-small); color: var(--muted); }
+
+.nav__link--button { background: none; border: 0; cursor: pointer; font: inherit; color: inherit; padding: 0; }
+
+.app-footer { border-top: 1px solid var(--line); padding: var(--s-6) 0; }
+.app-footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
+
+.flash { margin-bottom: var(--s-5); padding: var(--s-3) var(--s-4); border-radius: var(--r-sm); background: var(--p-surface); color: var(--ink); font-size: var(--t-body); }
+
+@media (max-width: 1023px) {
+  .reader { grid-template-columns: 1fr; }
+  .reader__side { position: static; }
+  .reader__frame { height: 70vh; }
+}
+@media (max-width: 639px) {
+  .grade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grade-tile { min-height: 140px; }
+  .grade-tile__num { font-size: 64px; }
+  .cover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .module-row { grid-template-columns: 32px 1fr; }
+  .module-row__state { grid-column: 2; }
+}

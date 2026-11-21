@@ -19,5 +19,7 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@belajar.test'],
             ['name' => 'Admin', 'password' => 'password', 'role' => User::ROLE_ADMIN],
         );
+
+        $this->call(SubjectSeeder::class);
     }
 }
