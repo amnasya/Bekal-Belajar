@@ -68,7 +68,17 @@ return [
     'timezone' => 'Asia/Jakarta',
 
     // Max size for an uploaded module PDF, in kilobytes.
-    'max_pdf_kb' => (int) env('MAX_PDF_KB', 51200),
+    // Never above what PHP itself accepts (upload_max_filesize / post_max_size), or a big upload
+    // dies with a 413 before validation can explain it.
+    'max_pdf_kb' => min((int) env('MAX_PDF_KB', 51200), (function () {
+        $kb = function (string $v): int {
+            $n = (int) $v;
+            return match (strtolower(substr(trim($v), -1))) { 'g' => $n * 1048576, 'm' => $n * 1024, 'k' => $n, default => intdiv($n, 1024) };
+        };
+        $limits = array_filter([$kb((string) ini_get('upload_max_filesize')), $kb((string) ini_get('post_max_size'))]);
+
+        return $limits ? min($limits) - 1024 : PHP_INT_MAX;   // leave 1 MB for the other form fields
+    })()),
 
     /*
     |--------------------------------------------------------------------------

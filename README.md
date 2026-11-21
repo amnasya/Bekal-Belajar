@@ -43,7 +43,7 @@ Semua kata sandi: `password`
 
 ## Memasukkan modul PDF asli
 
-- **Lewat panel admin:** Admin → Modul → Tambah modul (maksimal 50 MB, bisa diubah dengan `MAX_PDF_KB` di `.env`).
+- **Lewat panel admin:** Admin → Modul → Tambah modul. Batas ukuran mengikuti PHP (`upload_max_filesize` dan `post_max_size` di `php.ini`; XAMPP bawaan 40 MB, jadi batasnya 39 MB). Untuk PDF lebih besar, naikkan kedua nilai itu di `php.ini` dan `MAX_PDF_KB` di `.env`.
 - **Lewat seeder:** taruh file di `storage/app/seed-pdfs/<kelas>/<slug-mapel>/`, misalnya `storage/app/seed-pdfs/3/matematika/01 Bilangan sampai 1.000.pdf`, lalu jalankan `php artisan migrate:fresh --seed`. Nama file menjadi judul modul. Tanpa folder ini, setiap modul memakai PDF contoh.
 
 Slug mapel: `bahasa-indonesia`, `matematika`, `bahasa-inggris`, `ipas` (kelas 3–4), `pendidikan-pancasila`.

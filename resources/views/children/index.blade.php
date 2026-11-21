@@ -29,7 +29,7 @@
                                     </form>
                                 @endif
                                 <a class="link" href="{{ route('children.edit', $child) }}">Ubah</a>
-                                <form method="POST" action="{{ route('children.destroy', $child) }}" onsubmit="return confirm('Hapus {{ $child->name }} beserta semua progresnya?')">
+                                <form method="POST" action="{{ route('children.destroy', $child) }}" onsubmit="return confirm({{ \Illuminate\Support\Js::from('Hapus '.$child->name.' beserta semua progresnya?') }})">
                                     @csrf @method('DELETE')
                                     <button class="link link--danger" type="submit">Hapus</button>
                                 </form>

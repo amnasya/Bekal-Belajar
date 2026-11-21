@@ -51,13 +51,17 @@ class SubjectController extends Controller
 
     private function validated(Request $request, ?Subject $subject = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'name' => ['required', 'string', 'max:100'],
             'slug' => ['required', 'alpha_dash', 'max:100', Rule::unique('subjects', 'slug')->ignore($subject)],
             'color' => ['required', 'regex:/^#[0-9a-fA-F]{6}$/'],
             'icon' => ['required', Rule::in(Subject::ICONS)],
             'min_grade' => ['required', 'integer', Rule::in(Subject::GRADES)],
             'position' => ['nullable', 'integer', 'min:0', 'max:255'],
-        ]) + ['position' => 0];
+        ]);
+        // a blank field arrives as null (ConvertEmptyStringsToNull); the column is NOT NULL
+        $data['position'] ??= 0;
+
+        return $data;
     }
 }

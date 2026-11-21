@@ -9,6 +9,7 @@ export default function quiz({ questions, answerUrl, finishUrl, retry }) {
         questions,
         index: 0,
         responses: {},          // question id -> response
+        submitted: {},          // question id -> response frozen when "Periksa jawaban" was pressed
         rightOrder: {},         // matching: question id -> right items in current order
         feedback: null,         // { correct, explanation, answer_text }
         checking: false,
@@ -52,11 +53,14 @@ export default function quiz({ questions, answerUrl, finishUrl, retry }) {
             if (!this.hasResponse() || this.checking) return;
             this.checking = true;
             this.error = null;
+            const response = this.responseFor(this.current);
             try {
                 const { data } = await window.axios.post(answerUrl, {
                     question_id: this.current.id,
-                    response: this.responseFor(this.current),
+                    response,
                 });
+                // what was graded is what gets saved: later drags cannot change it
+                this.submitted[this.current.id] = response;
                 this.feedback = data;
             } catch (e) {
                 this.error = 'Jawaban belum terkirim. Periksa koneksi lalu coba lagi.';
@@ -83,7 +87,10 @@ export default function quiz({ questions, answerUrl, finishUrl, retry }) {
             this.error = null;
             try {
                 const { data } = await window.axios.post(finishUrl, {
-                    answers: this.questions.map((q) => ({ question_id: q.id, response: this.responseFor(q) })),
+                    answers: this.questions.map((q) => ({
+                        question_id: q.id,
+                        response: q.id in this.submitted ? this.submitted[q.id] : this.responseFor(q),
+                    })),
                     retry,
                 });
                 this.summary = data;
@@ -106,14 +113,17 @@ export default function quiz({ questions, answerUrl, finishUrl, retry }) {
                 preventOnFilter: false,
                 onEnd: (evt) => {
                     const { oldIndex, newIndex, item } = evt;
-                    if (oldIndex === newIndex) return;
-                    // put the node back where Alpine's x-for expects it, then let Alpine re-render from data
-                    const ref = list.children[oldIndex > newIndex ? oldIndex + 1 : oldIndex] ?? null;
-                    list.insertBefore(item, ref);
-                    const order = [...this.rightOrder[q.id]];
+                    // put the node back where Alpine's x-for expects it (Sortable's indices skip the <template>)
+                    const rest = [...list.children].filter((el) => el !== item && el.tagName !== 'TEMPLATE');
+                    list.insertBefore(item, rest[oldIndex] ?? null);
+                    // the same <ol> serves consecutive matching questions: read which one is on screen now,
+                    // and never change an answer that has already been checked
+                    const id = Number(list.dataset.sortable);
+                    if (oldIndex === newIndex || this.feedback || !this.rightOrder[id]) return;
+                    const order = [...this.rightOrder[id]];
                     const [moved] = order.splice(oldIndex, 1);
                     order.splice(newIndex, 0, moved);
-                    this.rightOrder[q.id] = order;
+                    this.rightOrder[id] = order;
                 },
             });
         },

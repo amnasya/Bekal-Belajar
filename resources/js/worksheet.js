@@ -14,8 +14,9 @@ export default function worksheetBuilder({ selected }) {
                     const { oldIndex, newIndex, item } = evt;
                     if (oldIndex === newIndex) return;
                     // hand the DOM back to Alpine, then reorder the data
-                    const ref = list.children[oldIndex > newIndex ? oldIndex + 1 : oldIndex] ?? null;
-                    list.insertBefore(item, ref);
+                    // Sortable's indices skip the x-for <template>, so count without it
+                    const rest = [...list.children].filter((el) => el !== item && el.tagName !== 'TEMPLATE');
+                    list.insertBefore(item, rest[oldIndex] ?? null);
                     const order = [...this.selected];
                     const [moved] = order.splice(oldIndex, 1);
                     order.splice(newIndex, 0, moved);
