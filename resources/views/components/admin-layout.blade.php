@@ -4,6 +4,7 @@
         'admin.dashboard' => 'Ringkasan',
         'admin.subjects.index' => 'Mata pelajaran',
         'admin.modules.index' => 'Modul',
+        'admin.questions.index' => 'Bank soal',
         'admin.users.index' => 'Pengguna',
     ];
 @endphp

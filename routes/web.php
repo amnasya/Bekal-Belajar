@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ModuleController as AdminModuleController;
+use App\Http\Controllers\Admin\QuestionController as AdminQuestionController;
 use App\Http\Controllers\Admin\SubjectController as AdminSubjectController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\BrowseController;
@@ -31,6 +32,7 @@ Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function
     Route::resource('users', AdminUserController::class)->except('show');
     Route::resource('subjects', AdminSubjectController::class)->except('show');
     Route::resource('modules', AdminModuleController::class)->except('show');
+    Route::resource('questions', AdminQuestionController::class)->except('show');
 });
 
 require __DIR__.'/auth.php';
