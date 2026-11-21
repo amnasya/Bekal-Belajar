@@ -23,6 +23,11 @@ class Module extends Model
         return $this->belongsTo(Subject::class);
     }
 
+    public function questions(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Question::class);
+    }
+
     public function scopeForGrade(Builder $query, int $grade, Subject $subject): Builder
     {
         return $query->where('grade', $grade)->where('subject_id', $subject->id)->orderBy('position')->orderBy('id');

@@ -41,7 +41,7 @@ class BrowseController extends Controller
 
     public function show(Module $module): View
     {
-        $module->load('subject');
+        $module->load('subject')->loadCount('questions');
 
         return view('browse.module', ['module' => $module]);
     }

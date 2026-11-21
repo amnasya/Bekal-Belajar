@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\SubjectController as AdminSubjectController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\BrowseController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\QuizController;
 use Illuminate\Support\Facades\Route;
 
 // Public browsing: kelas -> mata pelajaran -> daftar modul -> modul
@@ -16,6 +17,11 @@ Route::get('/kelas/{grade}/{subject:slug}', [BrowseController::class, 'modules']
 Route::get('/modul/{module}', [BrowseController::class, 'show'])->name('modules.show');
 Route::get('/modul/{module}/pdf', [BrowseController::class, 'file'])->name('modules.file');
 Route::get('/modul/{module}/unduh', [BrowseController::class, 'download'])->name('modules.download');
+
+// Quiz: open to guests; results saved only for a parent's active child
+Route::get('/modul/{module}/kuis', [QuizController::class, 'show'])->name('quiz.show');
+Route::post('/modul/{module}/kuis/jawab', [QuizController::class, 'answer'])->middleware('throttle:120,1')->name('quiz.answer');
+Route::post('/modul/{module}/kuis/selesai', [QuizController::class, 'finish'])->middleware('throttle:30,1')->name('quiz.finish');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

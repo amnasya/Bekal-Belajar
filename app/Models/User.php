@@ -42,6 +42,11 @@ class User extends Authenticatable
         'role',
     ];
 
+    public function children(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Child::class)->orderBy('name');
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;

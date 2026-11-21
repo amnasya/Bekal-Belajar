@@ -19,12 +19,14 @@
 
                 <aside class="reader__side" aria-label="Tindakan modul">
                     <div class="card">
-                        <h3>Selesai membaca?</h3>
-                        <p>Coba kuis singkat untuk melihat bagian mana yang sudah dipahami.</p>
-                        @isset($quizAction)
-                            {{ $quizAction }}
-                        @endisset
-                        {{ $sideActions ?? '' }}
+                        @if ($module->questions_count > 0)
+                            <h3>Selesai membaca?</h3>
+                            <p>Coba kuis singkat ({{ min($module->questions_count, \App\Http\Controllers\QuizController::MAX_QUESTIONS) }} soal) untuk melihat bagian mana yang sudah dipahami.</p>
+                            <div class="btn-row"><a class="btn btn--primary" href="{{ route('quiz.show', $module) }}">Mulai kuis</a></div>
+                        @else
+                            <h3>Kuis belum tersedia</h3>
+                            <p>Modul ini belum punya soal. Baca PDF-nya dulu, kuis menyusul.</p>
+                        @endif
                     </div>
                     <div class="btn-row">
                         <a class="btn btn--secondary" href="{{ route('modules.download', $module) }}">Unduh PDF</a>
