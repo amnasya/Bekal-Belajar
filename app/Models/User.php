@@ -13,6 +13,23 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLE_PARENT = 'parent';
+
+    public const ROLE_TEACHER = 'teacher';
+
+    public const ROLE_ADMIN = 'admin';
+
+    /** Roles a visitor may choose when registering. */
+    public const SELF_REGISTER_ROLES = [self::ROLE_PARENT, self::ROLE_TEACHER];
+
+    public const ROLES = [self::ROLE_PARENT, self::ROLE_TEACHER, self::ROLE_ADMIN];
+
+    public const ROLE_LABELS = [
+        self::ROLE_PARENT => 'Orang tua',
+        self::ROLE_TEACHER => 'Guru',
+        self::ROLE_ADMIN => 'Admin',
+    ];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -22,7 +39,28 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
+
+    public function isAdmin(): bool
+    {
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isParent(): bool
+    {
+        return $this->role === self::ROLE_PARENT;
+    }
+
+    public function isTeacher(): bool
+    {
+        return $this->role === self::ROLE_TEACHER;
+    }
+
+    public function roleLabel(): string
+    {
+        return self::ROLE_LABELS[$this->role] ?? $this->role;
+    }
 
     /**
      * The attributes that should be hidden for serialization.

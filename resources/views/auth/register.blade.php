@@ -39,6 +39,20 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
+        <!-- Role -->
+        <fieldset class="mt-4">
+            <legend class="block font-medium text-sm text-gray-700">Saya mendaftar sebagai</legend>
+            <div class="mt-2 grid grid-cols-2 gap-3">
+                @foreach (['parent' => 'Orang tua', 'teacher' => 'Guru'] as $value => $label)
+                    <label class="flex items-center gap-2 rounded-md border border-gray-300 px-3 py-2 text-sm">
+                        <input type="radio" name="role" value="{{ $value }}" @checked(old('role', 'parent') === $value) required>
+                        {{ $label }}
+                    </label>
+                @endforeach
+            </div>
+            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+        </fieldset>
+
         <div class="flex items-center justify-end mt-4">
             <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
                 {{ __('Already registered?') }}
