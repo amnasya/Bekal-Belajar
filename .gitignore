@@ -23,6 +23,10 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
+# Docker secrets
+.env.docker
+.k3d-data/
+
 /.superpowers/
 /.taste-skill/shots/
 /.taste-skill/chrome-*/

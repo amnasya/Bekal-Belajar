@@ -16,7 +16,7 @@ class ChildController extends Controller
     public function index(Request $request): View
     {
         return view('children.index', [
-            'children' => $request->user()->children()->withCount('attempts')->get(),
+            'children' => $request->user()->children()->withCount('attempts')->with('classrooms.user')->get(),
             'activeId' => ActiveChild::from($request)?->id,
         ]);
     }
@@ -77,6 +77,10 @@ class ChildController extends Controller
         return $request->validate([
             'name' => ['required', 'string', 'max:50'],
             'grade' => ['required', 'integer', Rule::in(Subject::GRADES)],
+            'weekly_goal' => ['sometimes', 'required', 'integer', 'min:1', 'max:'.Child::MAX_WEEKLY_GOAL],
+        ], [
+            'weekly_goal.min' => 'Target minimal 1 kuis per minggu.',
+            'weekly_goal.max' => 'Target maksimal '.Child::MAX_WEEKLY_GOAL.' kuis per minggu.',
         ]);
     }
 }

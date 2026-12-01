@@ -13,7 +13,7 @@ export default function quiz({ questions, answerUrl, finishUrl, retry }) {
         rightOrder: {},         // matching: question id -> right items in current order
         feedback: null,         // { correct, explanation, answer_text }
         checking: false,
-        summary: null,          // { correct, total, stars, saved }
+        summary: null,          // { correct, total, stars, saved, new_badges: [{ key, name, description }] }
         error: null,
 
         init() {

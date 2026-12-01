@@ -1,0 +1,52 @@
+# Dependensi (diinstall ulang di dalam image)
+/vendor
+/node_modules
+
+# File environment (rahasia tidak masuk image)
+.env
+.env.*
+!.env.example
+
+# Konten runtime yang tidak perlu di image
+/storage/app/*
+!/storage/app/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/framework/cache/*
+!/storage/framework/cache/.gitkeep
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitkeep
+/storage/framework/views/*
+!/storage/framework/views/.gitkeep
+/bootstrap/cache/*
+!/bootstrap/cache/.gitkeep
+
+# Git dan tool development
+/.git
+/.gitignore
+/.gitattributes
+
+# Testing
+/tests
+/phpunit.xml
+
+# Tool dan dokumentasi development
+/.taste-skill
+/.superpowers
+/docs
+/handoffs
+
+# Docker sendiri tidak perlu ikut ke dalam image
+/docker-compose.yml
+/.dockerignore
+/Dockerfile
+
+# Cache IDE
+/.idea
+/.vscode
+*.swp
+*.swo
+
+# Log lokal
+*.log
+npm-debug.log*

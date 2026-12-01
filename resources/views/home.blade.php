@@ -5,7 +5,7 @@
   moments: letters-assemble in #cara (a statement of its own)
   screens: hero 1 · #kelas 1 · #cara 1 · #orang-tua 1 · #guru 1 · footer.closing 1
 --}}
-<x-site-layout ground="sage" description="Modul PDF SD kelas 1–4 untuk 5 mata pelajaran, kuis dengan nilai otomatis, dasbor progres anak, dan lembar kerja siap cetak untuk guru. Gratis.">
+<x-site-layout ground="sage" description="Modul PDF SD kelas 1–6 untuk 5 mata pelajaran, kuis dengan nilai otomatis, dasbor progres anak, dan lembar kerja siap cetak untuk guru. Gratis.">
     <x-slot name="head">
         <link rel="stylesheet" href="{{ asset('assets/layout/layout.css') }}">
         @include('partials.tokens')
@@ -19,7 +19,7 @@
     <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
         <div class="wrap"><div class="hero-text grid hero__grid">
             <div class="span-3">
-                <h1 id="hero-h">Modul belajar SD kelas 1–4</h1>
+                <h1 id="hero-h">Modul belajar SD kelas 1–6</h1>
                 <p class="hero__lead">Modul PDF untuk 5 mata pelajaran, kuis dengan nilai otomatis, dan lembar kerja siap cetak. Gratis untuk orang tua dan guru.</p>
             </div>
             <div class="ly-collage span-6 start-4" role="img" aria-label="Potongan layar Bekal Belajar: sampul Matematika kelas 3, satu soal kuis dengan jawaban benar, dasbor progres anak, dan lembar kerja yang siap dicetak">
@@ -82,7 +82,7 @@
     <section class="section" id="kelas" aria-labelledby="kelas-h">
         <div class="wrap">
             <div class="section-head">
-                <h2 id="kelas-h">Modul kelas 1 sampai 4. <span class="muted">Pilih kelas, lalu mata pelajaran.</span></h2>
+                <h2 id="kelas-h">Modul kelas 1 sampai 6. <span class="muted">Pilih kelas, lalu mata pelajaran.</span></h2>
             </div>
             <div class="grade-grid home-grades">
                 @foreach ($grades as $g)
@@ -104,7 +104,7 @@
     <section class="section" id="cara" data-moment="letters-assemble" aria-labelledby="cara-h">
         <div class="wrap">
             <h2 id="cara-h" class="mo-la__type">Baca, kuis, ulangi</h2>
-            <p class="mo-la__sub">Tiga langkah di setiap modul, dari kelas 1 sampai kelas 4.</p>
+            <p class="mo-la__sub">Tiga langkah di setiap modul, dari kelas 1 sampai kelas 6.</p>
             <ol class="home-steps">
                 <li><span class="home-steps__n">1</span><b>Baca modul PDF</b><span>Langsung di halaman atau diunduh.</span></li>
                 <li><span class="home-steps__n">2</span><b>Kerjakan kuis</b><span>Sampai 10 soal, dinilai otomatis.</span></li>
@@ -180,7 +180,7 @@
                 <div class="closing__links">
                     <div class="grid">
                         <div class="span-6 stack-5">
-                            <p class="footer__lede">Modul, kuis, dan lembar kerja SD kelas 1–4.</p>
+                            <p class="footer__lede">Modul, kuis, dan lembar kerja SD kelas 1–6.</p>
                         </div>
                         <div class="span-3 start-7 footer__col"><h3>Kelas</h3><ul>
                             @foreach ($grades as $g)<li><a href="{{ route('browse.subjects', $g) }}">Kelas {{ $g }}</a></li>@endforeach

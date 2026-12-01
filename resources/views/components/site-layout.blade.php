@@ -1,8 +1,8 @@
 @props(['title' => null, 'description' => null, 'ground' => null])
 @php
     $appName = config('app.name');
-    $pageTitle = $title ? "{$title} · {$appName}" : "{$appName}: modul belajar SD kelas 1-4 untuk orang tua dan guru";
-    $pageDescription = $description ?? 'Modul PDF, kuis interaktif, dan lembar kerja untuk SD kelas 1 sampai 4, dipakai orang tua di rumah dan guru di kelas.';
+    $pageTitle = $title ? "{$title} · {$appName}" : "{$appName}: modul belajar SD kelas 1-6 untuk orang tua dan guru";
+    $pageDescription = $description ?? 'Modul PDF, kuis interaktif, dan lembar kerja untuk SD kelas 1 sampai 6, dipakai orang tua di rumah dan guru di kelas.';
     $user = auth()->user();
 @endphp
 <!DOCTYPE html>
@@ -59,6 +59,9 @@
                 @if (Route::has('children.index'))
                     <div class="nav__item"><a class="nav__link" href="{{ route('children.index') }}" @if(request()->routeIs('children.*')) aria-current="page" @endif>Anak</a></div>
                 @endif
+            @endif
+            @if ($user?->isTeacher())
+                <div class="nav__item"><a class="nav__link" href="{{ route('classrooms.index') }}" @if(request()->routeIs('classrooms.*', 'assignments.*')) aria-current="page" @endif>Kelas saya</a></div>
             @endif
             @if ($user?->isTeacher() && Route::has('worksheets.index'))
                 <div class="nav__item"><a class="nav__link" href="{{ route('worksheets.index') }}" @if(request()->routeIs('worksheets.*')) aria-current="page" @endif>Lembar kerja</a></div>

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\AnswerLog;
 use App\Models\Attempt;
+use App\Models\Classroom;
 use App\Models\Module;
 use App\Models\Question;
 use App\Models\Subject;
@@ -69,25 +70,31 @@ class DemoSeeder extends Seeder
         return $result;
     }
 
+    /** @param array<string, array<int, array<int, list<array>>>> $questions slug => grade => module index => questions */
     private function seedQuestions(array $questions, array $modules): void
     {
-        foreach ($questions as $slug => $items) {
-            foreach ($items as $q) {
-                $module = $modules[$slug][$q['grade']][$q['m']] ?? $modules[$slug][$q['grade']][0] ?? null;
-                if (! $module) {
-                    continue;
-                }
+        foreach ($questions as $slug => $grades) {
+            foreach ($grades as $grade => $byModule) {
+                foreach ($byModule as $index => $items) {
+                    // real PDFs may give a grade fewer modules than the demo titles: fall back to its first one
+                    $module = $modules[$slug][$grade][$index] ?? $modules[$slug][$grade][0] ?? null;
+                    if (! $module) {
+                        continue;
+                    }
 
-                Question::updateOrCreate(
-                    ['module_id' => $module->id, 'body' => $q['body']],
-                    [
-                        'type' => $q['type'],
-                        'options' => $q['options'] ?? null,
-                        'answer' => $q['answer'],
-                        'explanation' => $q['explanation'] ?? null,
-                        'difficulty' => $q['difficulty'] ?? 'easy',
-                    ],
-                );
+                    foreach ($items as $q) {
+                        Question::updateOrCreate(
+                            ['module_id' => $module->id, 'body' => $q['body']],
+                            [
+                                'type' => $q['type'],
+                                'options' => $q['options'] ?? null,
+                                'answer' => $q['answer'],
+                                'explanation' => $q['explanation'] ?? null,
+                                'difficulty' => $q['difficulty'] ?? 'easy',
+                            ],
+                        );
+                    }
+                }
             }
         }
     }
@@ -100,14 +107,33 @@ class DemoSeeder extends Seeder
 
         $teacher = User::updateOrCreate(['email' => 'guru@belajar.test'], ['name' => 'Pak Anton', 'password' => 'password', 'role' => User::ROLE_TEACHER]);
 
-        // a little progress for Budi so the dashboard has something to show
         $math3 = Module::whereHas('subject', fn ($q) => $q->where('slug', 'matematika'))->where('grade', 3)->orderBy('position')->first();
+        $bahasa3 = Module::whereHas('subject', fn ($q) => $q->where('slug', 'bahasa-indonesia'))->where('grade', 3)->orderBy('position')->first();
+
+        // the teacher's class with Budi in it; given before Budi's quiz below, so the math task counts as done
+        $room = Classroom::firstOrNew(['code' => 'GURU3A']);
+        $room->fill(['name' => 'Kelas 3A', 'grade' => 3]);
+        $room->user_id = $teacher->id;
+        $room->save();
+        $room->children()->syncWithoutDetaching([$budi->id]);
+        foreach ([[$math3, 3, 'Baca modulnya dulu, lalu kerjakan kuisnya.'], [$bahasa3, 7, null]] as [$module, $days, $note]) {
+            if ($module) {
+                $room->assignments()->firstOrCreate(['module_id' => $module->id], ['due_on' => now()->addDays($days)->toDateString(), 'note' => $note]);
+            }
+        }
+
+        // a little progress for Budi so the dashboard has something to show: three days in a row
+        // (a streak of 3) and question #3 missed every time, so the teacher sees it as the hardest
         if ($math3 && $budi->attempts()->doesntExist()) {
             $budi->studiedModules()->syncWithoutDetaching([$math3->id]);
             $questions = $math3->questions()->orderBy('id')->get();
-            $attempt = Attempt::create(['child_id' => $budi->id, 'module_id' => $math3->id, 'correct' => max(0, $questions->count() - 1), 'total' => $questions->count(), 'stars' => 2]);
-            foreach ($questions as $i => $question) {
-                AnswerLog::create(['child_id' => $budi->id, 'question_id' => $question->id, 'attempt_id' => $attempt->id, 'correct' => $i !== 2]);
+            foreach ([2 => [1, 2], 1 => [2], 0 => [2]] as $daysAgo => $wrong) {
+                $attempt = new Attempt(['child_id' => $budi->id, 'module_id' => $math3->id, 'correct' => max(0, $questions->count() - count($wrong)), 'total' => $questions->count(), 'stars' => count($wrong) === 1 ? 2 : 1]);
+                $attempt->created_at = now()->subDays($daysAgo);
+                $attempt->save();
+                foreach ($questions as $i => $question) {
+                    AnswerLog::create(['child_id' => $budi->id, 'question_id' => $question->id, 'attempt_id' => $attempt->id, 'correct' => ! in_array($i, $wrong, true)]);
+                }
             }
         }
 

@@ -7,8 +7,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Subject extends Model
 {
-    /** Grades the platform covers (spec: kelas 1-4). */
-    public const GRADES = [1, 2, 3, 4];
+    /** Grades the platform covers: all of SD, kelas 1-6. */
+    public const GRADES = [1, 2, 3, 4, 5, 6];
+
+    public const LAST_GRADE = 6;
 
     /** Icons the cover component can draw. */
     public const ICONS = ['book', 'calc', 'globe', 'leaf', 'star'];

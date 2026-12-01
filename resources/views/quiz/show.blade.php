@@ -112,6 +112,14 @@
                         </p>
                         <p class="quiz__score"><span x-text="summary.correct"></span> dari <span x-text="summary.total"></span> benar</p>
                         <p class="t-small muted" x-text="summary.saved ? 'Hasil sudah disimpan di dasbor.' : 'Hasil tidak disimpan.'"></p>
+                        <template x-if="summary.new_badges && summary.new_badges.length">
+                            <div class="quiz__badges" role="status">
+                                <p class="t-label">Lencana baru!</p>
+                                <template x-for="badge in summary.new_badges" :key="badge.key">
+                                    <p><strong x-text="badge.name"></strong> · <span class="t-small" x-text="badge.description"></span></p>
+                                </template>
+                            </div>
+                        </template>
                         <div class="btn-row">
                             <button type="button" class="btn btn--primary" @click="restart()">Coba lagi</button>
                             <a class="btn btn--secondary" href="{{ route('modules.show', $module) }}">Kembali ke modul</a>

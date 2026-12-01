@@ -27,6 +27,15 @@
                     @error('grade')<p class="field__error" id="grade-error">{{ $message }}</p>@enderror
                 </div>
 
+                <div class="field">
+                    <label for="weekly_goal">Target kuis per minggu</label>
+                    <input id="weekly_goal" type="number" name="weekly_goal" min="1" max="{{ \App\Models\Child::MAX_WEEKLY_GOAL }}" inputmode="numeric"
+                           value="{{ old('weekly_goal', $child->weekly_goal) }}"
+                           aria-describedby="weekly_goal-hint @error('weekly_goal') weekly_goal-error @enderror" @error('weekly_goal') aria-invalid="true" @enderror>
+                    <p class="t-small muted" id="weekly_goal-hint" style="margin:0">Dihitung Senin sampai Minggu. Latihan ulang soal yang salah tidak ikut dihitung.</p>
+                    @error('weekly_goal')<p class="field__error" id="weekly_goal-error">{{ $message }}</p>@enderror
+                </div>
+
                 <div class="btn-row">
                     <button class="btn btn--primary" type="submit">{{ $child->exists ? 'Simpan perubahan' : 'Tambah anak' }}</button>
                     <a class="btn btn--secondary" href="{{ route('children.index') }}">Batal</a>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Attempt;
 use App\Models\Module;
 use App\Models\Question;
+use App\Services\ChildBadges;
 use App\Services\QuestionGrader;
 use App\Services\StarRating;
 use App\Support\ActiveChild;
@@ -73,9 +74,15 @@ class QuizController extends Controller
         $total = $results->count();
         $stars = StarRating::stars($correct, $total);
         $child = ActiveChild::from($request);
+        $newBadges = [];
 
         if ($child) {
+            $before = ChildBadges::earnedKeys($child);
             $this->save($child->id, $module, $results, $correct, $total, $stars, (bool) ($data['retry'] ?? false));
+            $newBadges = ChildBadges::for($child)
+                ->filter(fn ($b) => $b->earned && ! in_array($b->key, $before, true))
+                ->map(fn ($b) => ['key' => $b->key, 'name' => $b->name, 'description' => $b->description])
+                ->values()->all();
         }
 
         return response()->json([
@@ -83,6 +90,7 @@ class QuizController extends Controller
             'total' => $total,
             'stars' => $stars,
             'saved' => (bool) $child,
+            'new_badges' => $newBadges,
         ]);
     }
 

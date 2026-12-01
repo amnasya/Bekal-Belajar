@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -13,11 +14,18 @@ class Child extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name', 'grade'];
+    public const DEFAULT_WEEKLY_GOAL = 3;
+
+    public const MAX_WEEKLY_GOAL = 20;
+
+    protected $fillable = ['name', 'grade', 'weekly_goal'];
+
+    /** Mirrors the column default so a freshly created model knows its goal before it is reloaded. */
+    protected $attributes = ['weekly_goal' => self::DEFAULT_WEEKLY_GOAL];
 
     protected function casts(): array
     {
-        return ['grade' => 'integer'];
+        return ['grade' => 'integer', 'weekly_goal' => 'integer'];
     }
 
     public function user(): BelongsTo
@@ -38,6 +46,29 @@ class Child extends Model
     public function studiedModules(): BelongsToMany
     {
         return $this->belongsToMany(Module::class)->withTimestamps();
+    }
+
+    public function classrooms(): BelongsToMany
+    {
+        return $this->belongsToMany(Classroom::class)->withTimestamps()->orderBy('name');
+    }
+
+    /** Assignments of every classroom this child belongs to, soonest due first. */
+    public function assignments(): Builder
+    {
+        return Assignment::query()
+            ->whereIn('classroom_id', $this->classrooms()->select('classrooms.id'))
+            ->orderBy('due_on')
+            ->orderBy('id');
+    }
+
+    /** Normal (not retry) quizzes since Monday 00:00 of the current week. */
+    public function quizzesThisWeek(): int
+    {
+        return $this->attempts()
+            ->where('is_retry', false)
+            ->where('created_at', '>=', now()->startOfWeek(CarbonInterface::MONDAY))
+            ->count();
     }
 
     /** Questions whose most recent answer by this child was wrong. */

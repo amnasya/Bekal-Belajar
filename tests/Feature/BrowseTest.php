@@ -8,13 +8,13 @@ beforeEach(function () {
     $this->seed(SubjectSeeder::class);
 });
 
-test('home lists grades one to four', function () {
+test('home lists grades one to six', function () {
     $response = $this->get('/')->assertOk();
 
-    foreach ([1, 2, 3, 4] as $grade) {
+    foreach ([1, 2, 3, 4, 5, 6] as $grade) {
         $response->assertSee(route('browse.subjects', $grade), false);
     }
-    $response->assertDontSee(route('browse.subjects', 5), false);
+    $response->assertDontSee(route('browse.subjects', 7), false);
 });
 
 test('grade three shows all five subjects', function () {
@@ -22,6 +22,13 @@ test('grade three shows all five subjects', function () {
 
     foreach (['Bahasa Indonesia', 'Matematika', 'Bahasa Inggris', 'IPAS', 'Pendidikan Pancasila'] as $name) {
         $response->assertSee($name);
+    }
+});
+
+test('grades five and six show all five subjects including ipas', function () {
+    foreach ([5, 6] as $grade) {
+        $this->get("/kelas/{$grade}")->assertOk()->assertSee('IPAS')->assertSee('Pendidikan Pancasila');
+        $this->get("/kelas/{$grade}/ipas")->assertOk();
     }
 });
 
@@ -33,10 +40,10 @@ test('ipas in grade two is not found', function () {
     $this->get('/kelas/2/ipas')->assertNotFound();
 });
 
-test('grade outside one to four is not found', function () {
-    $this->get('/kelas/5')->assertNotFound();
+test('grade outside one to six is not found', function () {
+    $this->get('/kelas/7')->assertNotFound();
     $this->get('/kelas/0')->assertNotFound();
-    $this->get('/kelas/5/matematika')->assertNotFound();
+    $this->get('/kelas/7/matematika')->assertNotFound();
 });
 
 test('module list is ordered by position and limited to grade', function () {

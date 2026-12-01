@@ -1,4 +1,4 @@
-# Platform Belajar SD (Kelas 1-4) — Design
+# Platform Belajar SD (Kelas 1-6) — Design
 
 Tanggal: 2026-11-21 · Status: draf untuk persetujuan (revisi ke-2: modul berupa PDF) · Bahasa antarmuka: Indonesia
 
@@ -20,12 +20,12 @@ Anak bisa memakai website sendiri, atau didampingi orang tua/guru. Isi belajar b
 - CRUD nyata di beberapa tempat, bukan hanya di admin.
 
 ## Non-goals
-- Kelas 5-6 (ditunda; struktur harus mudah diperluas).
+- ~~Kelas 5-6~~: ditambahkan pada 2026-12-01 (5 mapel × 2 modul per kelas, IPAS ikut karena `min_grade` 3).
 - Mata pelajaran di luar lima yang dipilih.
 - Membongkar atau mengubah isi PDF menjadi teks/halaman terstruktur; tidak ada tombol "Bacakan", Mode Anak/Orang Tua, atau panduan mengajar (butuh teks yang tidak kita punya).
 - Peta belajar berurutan dengan bab terkunci (PDF tidak dipecah per bab).
-- Forum, lencana/streak, chat, pembayaran, aplikasi mobile native.
-- Sistem kelas virtual guru-murid (guru tidak mengelola daftar murid).
+- Forum, streak, chat, pembayaran, aplikasi mobile native.
+- ~~Lencana~~ dan ~~sistem kelas virtual guru-murid~~: dibatalkan sebagai non-goal pada 2026-11-23, lihat `2026-11-23-kelas-tugas-laporan-lencana-design.md`.
 
 ## Anti-goals
 - Gagal jika hanya terasa seperti folder PDF.
@@ -34,8 +34,8 @@ Anak bisa memakai website sendiri, atau didampingi orang tua/guru. Isi belajar b
 - Jangan membuat seluruh bank soal; cukup contoh (lihat Seed).
 
 ## Cakupan konten
-- Kelas **1-4**.
-- Mata pelajaran: Bahasa Indonesia, Matematika, Bahasa Inggris, Pendidikan Pancasila (kelas 1-4), dan IPAS (**hanya kelas 3-4**). Total 18 kombinasi kelas × mapel.
+- Kelas **1-6** (kelas 5-6 ditambahkan 2026-12-01).
+- Mata pelajaran: Bahasa Indonesia, Matematika, Bahasa Inggris, Pendidikan Pancasila (kelas 1-6), dan IPAS (**hanya kelas 3-6**). Total 28 kombinasi kelas × mapel.
 - **Modul = satu file PDF** (judul, kelas, mapel, urutan tampil). Satu kelas+mapel bisa punya banyak modul, ditampilkan sebagai daftar. PDF disediakan pemilik proyek; sistem tidak memecah isinya. Admin boleh menambah, mengganti, dan mengurutkan modul kapan saja.
 - Catatan: PDF berasal dari buku pelajaran; status hak ciptanya tanggung jawab pemilik proyek. Cukup untuk demo/pemakaian kelas.
 

@@ -10,7 +10,7 @@
         'star' => '<path d="M60 80l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>',
     ];
     $icon = $icons[$subject->icon] ?? $icons['book'];
-    $label = $grade ? "Kelas {$grade}" : 'Kelas '.$subject->min_grade.'–4';
+    $label = $grade ? "Kelas {$grade}" : 'Kelas '.$subject->min_grade.'–'.\App\Models\Subject::LAST_GRADE;
     // wrap the name to lines of at most 12 characters, last line sits at y=128
     $lines = [];
     foreach (explode(' ', $subject->name) as $word) {

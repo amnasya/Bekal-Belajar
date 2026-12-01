@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Assignment;
 use App\Models\Child;
+use App\Models\Classroom;
 use App\Models\Module;
 use App\Models\Question;
 use App\Models\Subject;
@@ -29,6 +31,19 @@ test('every subject has at least ten questions covering all four types', functio
         expect($questions->count())->toBeGreaterThanOrEqual(10, "{$subject->name} has too few questions");
         expect($questions->pluck('type')->unique()->sort()->values()->all())
             ->toBe(['matching', 'mcq', 'short_answer', 'true_false'], "{$subject->name} misses a type");
+    }
+});
+
+test('every module has exactly five questions', function () {
+    $counts = Module::withCount('questions')->get()->mapWithKeys(fn ($m) => ["kelas {$m->grade} · {$m->title}" => $m->questions_count]);
+
+    expect($counts)->toHaveCount(56);
+    expect($counts->reject(fn ($n) => $n === 5)->all())->toBe([]);
+});
+
+test('grades five and six have modules for every subject', function () {
+    foreach ([5, 6] as $grade) {
+        expect(Module::where('grade', $grade)->distinct()->count('subject_id'))->toBe(5, "kelas {$grade}");
     }
 });
 
@@ -73,4 +88,27 @@ test('demo seeder can run twice without duplicates', function () {
 
     expect(User::where('role', 'parent')->count())->toBe(1);
     expect(Child::count())->toBe(2);
+    expect(Classroom::count())->toBe(1);
+    expect(Assignment::count())->toBe(2);
+});
+
+test('demo teacher has a classroom with budi and two assignments one of them done', function () {
+    $room = Classroom::where('code', 'GURU3A')->sole();
+    $budi = Child::where('name', 'Budi')->sole();
+
+    expect($room->user->email)->toBe('guru@belajar.test');
+    expect($room->children->pluck('id')->all())->toBe([$budi->id]);
+
+    $statuses = $room->assignments->map(fn ($a) => $a->resultsFor([$budi->id])[$budi->id]->status)->sort()->values()->all();
+    expect($statuses)->toBe([Assignment::DONE, Assignment::PENDING]);
+});
+
+test('demo budi has a three day streak and the teacher sees his hardest question', function () {
+    $budi = Child::where('name', 'Budi')->sole();
+    $room = Classroom::where('code', 'GURU3A')->sole();
+
+    expect(App\Services\ChildStreak::for($budi))->current->toBe(3)->activeToday->toBeTrue();
+
+    $hardest = App\Services\ClassroomInsights::hardQuestions($room)->first();
+    expect($hardest)->wrong->toBe(3)->answers->toBe(3)->percent->toBe(100);
 });

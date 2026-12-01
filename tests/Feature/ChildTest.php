@@ -58,8 +58,8 @@ test('teacher cannot open children pages', function () {
     $this->actingAs($teacher)->get('/anak')->assertForbidden();
 });
 
-test('grade outside one to four and empty name are rejected', function () {
-    $this->actingAs($this->parent)->post('/anak', ['name' => 'Budi', 'grade' => 5])->assertSessionHasErrors('grade');
+test('grade outside one to six and empty name are rejected', function () {
+    $this->actingAs($this->parent)->post('/anak', ['name' => 'Budi', 'grade' => 7])->assertSessionHasErrors('grade');
     $this->actingAs($this->parent)->post('/anak', ['name' => '', 'grade' => 2])->assertSessionHasErrors('name');
     expect(Child::count())->toBe(0);
 });
