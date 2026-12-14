@@ -1,33 +1,64 @@
-*.log
-.DS_Store
+# ─── Rahasia & konfigurasi lokal ─────────────────────────────────────────────
+# .env berisi APP_KEY dan password database: JANGAN pernah di-commit.
+# Yang di-commit hanya template-nya (.env.example, .env.docker.example).
 .env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-/.fleet
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
+.env.*
+!.env.example
+!.env.docker.example
 /auth.json
+/storage/*.key
+
+# ─── Dependensi (dipasang ulang lewat composer install / npm install) ────────
+/vendor
 /node_modules
+
+# ─── Hasil build frontend (dibuat ulang lewat npm run build) ─────────────────
 /public/build
 /public/hot
 /public/storage
-/storage/*.key
-/storage/pail
-/vendor
-Homestead.json
-Homestead.yaml
-Thumbs.db
 
-# Docker secrets
-.env.docker
+# ─── Database & file runtime ─────────────────────────────────────────────────
+# Database SQLite lokal, PDF unggahan, sesi, cache, dan log dibuat saat aplikasi
+# berjalan. Isi folder storage/ juga dijaga oleh .gitignore di tiap subfoldernya.
+*.sqlite
+*.sqlite-journal
+*.sqlite3
+/storage/pail
+*.log
+
+# ─── Testing ─────────────────────────────────────────────────────────────────
+/.phpunit.cache
+.phpunit.result.cache
+/coverage
+
+# ─── Docker / Kubernetes lokal ───────────────────────────────────────────────
 .k3d-data/
 
+# ─── Alat bantu AI & tool development (bukan bagian website) ─────────────────
+# docs/ dan handoffs/ tetap di-commit: isinya rancangan dan status pekerjaan.
 /.superpowers/
-/.taste-skill/shots/
-/.taste-skill/chrome-*/
-/.taste-skill/gate*.txt
+/.taste-skill/
+/.claude/settings.local.json
+
+# ─── Editor & IDE ────────────────────────────────────────────────────────────
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+.phpactor.json
+*.swp
+*.swo
+Homestead.json
+Homestead.yaml
+
+# ─── Sistem operasi ──────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Arsip & cadangan ────────────────────────────────────────────────────────
+*.zip
+*.rar
+*.bak
+*.tmp
